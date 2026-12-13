@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Part-Time Classes | Ikoma Language School</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #15354d;
+      --blue: #286487;
+      --muted: #49677b;
+      --border: #d8e6ef;
+      --pale-blue: #e7f3fb;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: #f5f9fc;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .wrap { max-width: 46rem; margin-inline: auto; padding-inline: 1rem; }
+    .site-header { background: white; }
+    .header-inner {
+      min-height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .125rem .5rem;
+      text-decoration: none;
+    }
+    .brand strong { font-size: 1.375rem; }
+    .brand span { color: var(--muted); font-size: .8125rem; }
+    .site-menu { position: relative; }
+    .site-menu summary {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: .625rem;
+      background: #f0f7fb;
+      color: var(--blue);
+      cursor: pointer;
+      list-style: none;
+    }
+    .site-menu summary::-webkit-details-marker { display: none; }
+    .menu-links {
+      position: absolute;
+      z-index: 1;
+      inset-inline-end: 0;
+      top: calc(100% + .5rem);
+      min-width: 11rem;
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      background: white;
+      box-shadow: 0 4px 16px #15354d17;
+      padding: .35rem;
+    }
+    .menu-links a { display: block; padding: .65rem; }
+    .hero {
+      background: radial-gradient(ellipse at 88% 15%, #cce5f5, transparent 85%), #ecf7fd;
+    }
+    .hero .wrap { padding: 1.125rem 1.375rem 1.5rem; }
+    .back {
+      display: inline-flex;
+      min-height: 2.25rem;
+      align-items: center;
+      gap: .45rem;
+      font-size: .875rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .back:hover { text-decoration: underline; }
+    h1 {
+      margin: .125rem 0 .625rem;
+      font-size: clamp(1.875rem, 8.2vw, 2.625rem);
+      letter-spacing: -.035em;
+      line-height: 1.08;
+      max-width: 22ch;
+      text-wrap: balance;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.45; }
+    [hidden] { display: none !important; }
+    .intake { margin-top: .75rem !important; color: var(--blue) !important; font-weight: 700; }
+    .fees { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid #c8dfec; }
+    .fees small { display: block; margin-top: .25rem; color: var(--muted); }
+    .schedule { padding-top: 1rem; padding-bottom: 1.5rem; }
+    .tabs { display: flex; gap: .25rem; padding: .25rem; border-radius: .75rem; background: #e9f1f7; }
+    .tabs button {
+      flex: 1;
+      min-height: 2.75rem;
+      padding: .5rem;
+      border: 0;
+      border-radius: .55rem;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tabs button[aria-selected="true"] { background: #225a80; color: white; }
+    .tab-panel { margin-top: .875rem; }
+    .group { margin: .75rem 0; border: 1px solid var(--border); border-radius: .75rem; background: white; overflow: hidden; }
+    .group h3 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .25rem .75rem;
+      margin: 0;
+      padding: .65rem .8rem;
+      background: #edf6fc;
+      font-size: 1rem;
+    }
+    .start-date {
+      display: inline-block;
+      padding: .3rem .6rem;
+      border: 1px solid #accce1;
+      border-radius: .45rem;
+      background: #d7eaf7;
+      color: #153f5d;
+      font-size: .9375rem;
+      font-weight: 750;
+      line-height: 1.25;
+    }
+    .group ul { margin: 0; padding: 0; list-style: none; }
+    .group li, .class-code { padding: .625rem .8rem; }
+    .group li + li, .class-code { border-top: 1px solid #e8eff4; }
+    .group small, .class-code { color: var(--muted); font-size: .8125rem; }
+    .group small { display: block; margin-top: .2rem; }
+    .class-code { margin: 0; }
+    .slot { display: flex; flex-wrap: wrap; gap: .45rem .75rem; align-items: center; justify-content: space-between; }
+    .enquire {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: .35rem .75rem;
+      border-radius: .55rem;
+      background: var(--pale-blue);
+      color: #204f71;
+      font-size: .875rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .enquire:hover { background: #d8eaf6; text-decoration: underline; }
+    .slot-note { margin: 0; padding: 0 .8rem .65rem; color: var(--muted); font-size: .8125rem; }
+    .sample-note { margin: .875rem 0; color: var(--muted); font-size: .875rem; }
+    .live-link { font-weight: 700; color: var(--blue); }
+    @media (min-width: 46rem) {
+      .hero .wrap { padding-block: 1.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://www.ikoma.com.sg/">
+        <strong>IKOMA</strong><span>Language School</span>
+      </a>
+      <details class="site-menu">
+        <summary aria-label="Site navigation">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </summary>
+        <nav class="menu-links" aria-label="Site">
+          <a href="https://www.ikoma.com.sg/">Home</a>
+          <a href="https://www.ikoma.com.sg/en/jp/i-n.html">Japanese courses</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <a class="back" href="index.html">‹ Japanese Class Schedules</a>
+        <p class="intake">January 2027 intake</p>
+        <h1>Beginner Japanese</h1>
+        <p>Part-time Basic 1, Term 1 · 10 sessions of 3 hours</p>
+        <div class="fees">
+          <strong>S$570 upfront for new students</strong>
+          <small>S$490 term fee + S$50 textbook + S$30 one-time registration</small>
+          <small>All fees include GST. The textbook covers four terms.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap schedule">
+      <p class="sample-note">Enquire by email to check availability for your preferred class.</p>
+      <div class="tabs" aria-label="Class frequency" role="tablist" hidden>
+        <button type="button" id="once-tab" role="tab" aria-controls="once-panel" aria-selected="true">Once a week</button>
+        <button type="button" id="twice-tab" role="tab" aria-controls="twice-panel" aria-selected="false" tabindex="-1">Twice a week</button>
+      </div>
+
+      <section class="tab-panel" id="once-panel">
+        <h2>Once a week</h2>
+        <div class="group">
+          <h3>Tuesday <time class="start-date" datetime="2027-01-05">Starts 5 Jan</time></h3>
+          <ul role="list">
+            <li class="slot"><div><strong>6:50–9:50 pm</strong><small>Class B0105</small></div><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20B0105%0D%0ATuesday%2C%205%20Jan%202027%20%C2%B7%206%3A50%E2%80%939%3A50%20pm%0D%0A%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class B0105 by email">Enquire</a></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Wednesday <time class="start-date" datetime="2027-01-06">Starts 6 Jan</time></h3>
+          <ul role="list">
+            <li class="slot"><div><strong>6:50–9:50 pm</strong><small>Class B0106</small></div><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20B0106%0D%0AWednesday%2C%206%20Jan%202027%20%C2%B7%206%3A50%E2%80%939%3A50%20pm%0D%0A%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class B0106 by email">Enquire</a></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Thursday <time class="start-date" datetime="2027-01-07">Starts 7 Jan</time></h3>
+          <ul role="list">
+            <li class="slot"><div><strong>6:50–9:50 pm</strong><small>Class B0107</small></div><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20B0107%0D%0AThursday%2C%207%20Jan%202027%20%C2%B7%206%3A50%E2%80%939%3A50%20pm%0D%0A%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class B0107 by email">Enquire</a></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Saturday <time class="start-date" datetime="2027-01-09">Starts 9 Jan</time></h3>
+          <ul role="list">
+            <li class="slot"><div><strong>10:00 am–1:00 pm</strong><small>Class B0109a</small></div><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20B0109a%0D%0ASaturday%2C%209%20Jan%202027%20%C2%B7%2010%3A00%20am%E2%80%931%3A00%20pm%0D%0A%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class B0109a by email">Enquire</a></li>
+            <li class="slot"><div><strong>2:20–5:20 pm</strong><small>Class B0109c</small></div><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20B0109c%0D%0ASaturday%2C%209%20Jan%202027%20%C2%B7%202%3A20%E2%80%935%3A20%20pm%0D%0A%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class B0109c by email">Enquire</a></li>
+            <li class="slot"><div><strong>4:40–7:40 pm</strong><small>Class B0109d</small></div><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20B0109d%0D%0ASaturday%2C%209%20Jan%202027%20%C2%B7%204%3A40%E2%80%937%3A40%20pm%0D%0A%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class B0109d by email">Enquire</a></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Sunday <time class="start-date" datetime="2027-01-10">Starts 10 Jan</time></h3>
+          <ul role="list">
+            <li class="slot"><div><strong>10:00 am–1:00 pm</strong><small>Class B0110a</small></div><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20B0110a%0D%0ASunday%2C%2010%20Jan%202027%20%C2%B7%2010%3A00%20am%E2%80%931%3A00%20pm%0D%0A%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class B0110a by email">Enquire</a></li>
+            <li class="slot"><div><strong>2:20–5:20 pm</strong><small>Class B0110c</small></div><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20B0110c%0D%0ASunday%2C%2010%20Jan%202027%20%C2%B7%202%3A20%E2%80%935%3A20%20pm%0D%0A%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class B0110c by email">Enquire</a></li>
+            <li class="slot"><div><strong>4:40–7:40 pm</strong><small>Class B0110d</small></div><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20B0110d%0D%0ASunday%2C%2010%20Jan%202027%20%C2%B7%204%3A40%E2%80%937%3A40%20pm%0D%0A%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class B0110d by email">Enquire</a></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Monday <time class="start-date" datetime="2027-01-11">Starts 11 Jan</time></h3>
+          <ul role="list">
+            <li class="slot"><div><strong>6:50–9:50 pm</strong><small>Class B0111</small></div><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20B0111%0D%0AMonday%2C%2011%20Jan%202027%20%C2%B7%206%3A50%E2%80%939%3A50%20pm%0D%0A%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class B0111 by email">Enquire</a></li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Monday to Thursday <span class="start-date">Starts 11–14 Jan</span></h3>
+          <ul role="list">
+            <li class="slot"><div><strong>2:20–5:20 pm</strong><small>Class C0100</small></div><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20C0100%0D%0AMonday%20to%20Thursday%2C%2011%E2%80%9314%20Jan%202027%20%C2%B7%202%3A20%E2%80%935%3A20%20pm%0D%0APreferred%20weekday%28s%29%3A%20%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class C0100 by email">Enquire</a></li>
+          </ul>
+          <p class="slot-note">Choose your preferred weekday(s) when you enquire.</p>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="twice-panel">
+        <h2>Twice a week</h2>
+        <div class="group">
+          <h3>Tuesday &amp; Saturday <time class="start-date" datetime="2027-01-12">Starts Tue, 12 Jan</time></h3>
+          <ul role="list">
+            <li><strong>Tuesday · 6:50–9:50 pm</strong></li>
+            <li><strong>Saturday · 4:40–7:40 pm</strong></li>
+          </ul>
+          <div class="class-code slot"><span>Class W0112</span><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20W0112%0D%0AStarts%20Tuesday%2C%2012%20Jan%202027%0D%0ATuesday%20%C2%B7%206%3A50%E2%80%939%3A50%20pm%0D%0ASaturday%20%C2%B7%204%3A40%E2%80%937%3A40%20pm%0D%0A%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class W0112 by email">Enquire</a></div>
+        </div>
+        <div class="group">
+          <h3>Wednesday &amp; Sunday <time class="start-date" datetime="2027-01-13">Starts Wed, 13 Jan</time></h3>
+          <ul role="list">
+            <li><strong>Wednesday · 6:50–9:50 pm</strong></li>
+            <li><strong>Sunday · 2:20–5:20 pm</strong></li>
+          </ul>
+          <div class="class-code slot"><span>Class W0113</span><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20W0113%0D%0AStarts%20Wednesday%2C%2013%20Jan%202027%0D%0AWednesday%20%C2%B7%206%3A50%E2%80%939%3A50%20pm%0D%0ASunday%20%C2%B7%202%3A20%E2%80%935%3A20%20pm%0D%0A%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class W0113 by email">Enquire</a></div>
+        </div>
+        <div class="group">
+          <h3>Monday &amp; Thursday <time class="start-date" datetime="2027-01-14">Starts Thu, 14 Jan</time></h3>
+          <ul role="list">
+            <li><strong>Monday · 6:50–9:50 pm</strong></li>
+            <li><strong>Thursday · 6:50–9:50 pm</strong></li>
+          </ul>
+          <div class="class-code slot"><span>Class W0114</span><a class="enquire" href="mailto:jp@ikoma.com.sg?subject=JP-Basic%20INTAKE&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20January%202027%20beginner%20Japanese%20intake.%0D%0A%0D%0APreferred%20class%3A%20W0114%0D%0AStarts%20Thursday%2C%2014%20Jan%202027%0D%0AMonday%20%C2%B7%206%3A50%E2%80%939%3A50%20pm%0D%0AThursday%20%C2%B7%206%3A50%E2%80%939%3A50%20pm%0D%0A%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20/%20third%20choice%20%28optional%29%3A%20" aria-label="Enquire about class W0114 by email">Enquire</a></div>
+        </div>
+      </section>
+
+      <p class="sample-note">You can also call <a href="tel:+6562380288">6238 0288</a>. Ikoma will confirm whether a seat is available.</p>
+      <a class="live-link" href="https://ikoma.com.sg/renew/japanese/jp-nc-part-basic.html">View Ikoma’s current part-time timetable</a>
+    </div>
+  </main>
+  <script>
+    const tabList = document.querySelector('.tabs');
+    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+    function selectTab(index) {
+      tabs.forEach((tab, position) => {
+        const selected = position === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[position].hidden = !selected;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+      panel.querySelector('h2').hidden = true;
+      tab.addEventListener('click', () => selectTab(index));
+      tab.addEventListener('keydown', event => {
+        const destinations = {
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        };
+        if (!Object.hasOwn(destinations, event.key)) return;
+        event.preventDefault();
+        const next = destinations[event.key];
+        selectTab(next);
+        tabs[next].focus();
+      });
+    });
+    selectTab(0);
+    tabList.hidden = false;
+  </script>
+</body>
+</html>

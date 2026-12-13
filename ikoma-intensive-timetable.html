@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Intensive Classes | Ikoma Language School</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #15354d;
+      --blue: #286487;
+      --muted: #49677b;
+      --border: #d8e6ef;
+      --pale-blue: #e7f3fb;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: #f5f9fc;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .wrap { max-width: 46rem; margin-inline: auto; padding-inline: 1rem; }
+    .site-header { background: white; }
+    .header-inner {
+      min-height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .125rem .5rem;
+      text-decoration: none;
+    }
+    .brand strong { font-size: 1.375rem; }
+    .brand span { color: var(--muted); font-size: .8125rem; }
+    .site-menu { position: relative; }
+    .site-menu summary {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: .625rem;
+      background: #f0f7fb;
+      color: var(--blue);
+      cursor: pointer;
+      list-style: none;
+    }
+    .site-menu summary::-webkit-details-marker { display: none; }
+    .menu-links {
+      position: absolute;
+      z-index: 1;
+      inset-inline-end: 0;
+      top: calc(100% + .5rem);
+      min-width: 11rem;
+      border: 1px solid var(--border);
+      border-radius: .75rem;
+      background: white;
+      box-shadow: 0 4px 16px #15354d17;
+      padding: .35rem;
+    }
+    .menu-links a { display: block; padding: .65rem; }
+    .hero {
+      background: radial-gradient(ellipse at 88% 15%, #cce5f5, transparent 85%), #ecf7fd;
+    }
+    .hero .wrap { padding: 1.125rem 1.375rem 1.5rem; }
+    .back {
+      display: inline-flex;
+      min-height: 2.25rem;
+      align-items: center;
+      gap: .45rem;
+      font-size: .875rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .back:hover { text-decoration: underline; }
+    h1 {
+      margin: .125rem 0 .625rem;
+      font-size: clamp(1.875rem, 8.2vw, 2.625rem);
+      letter-spacing: -.035em;
+      line-height: 1.08;
+      max-width: 22ch;
+      text-wrap: balance;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.45; }
+    .intake { margin-top: .75rem !important; color: var(--blue) !important; font-weight: 700; }
+    .fees { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid #c8dfec; }
+    .fees small { display: block; margin-top: .25rem; color: var(--muted); }
+    .schedule { padding-top: 1rem; padding-bottom: 1.5rem; }
+    .group { margin: .75rem 0; border: 1px solid var(--border); border-radius: .75rem; background: white; overflow: hidden; }
+    .group h3 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .25rem .75rem;
+      margin: 0;
+      padding: .65rem .8rem;
+      background: #edf6fc;
+      font-size: 1rem;
+    }
+    .start-date {
+      display: inline-block;
+      padding: .3rem .6rem;
+      border: 1px solid #accce1;
+      border-radius: .45rem;
+      background: #d7eaf7;
+      color: #153f5d;
+      font-size: .9375rem;
+      font-weight: 750;
+      line-height: 1.25;
+    }
+    .group ul { margin: 0; padding: 0; list-style: none; }
+    .group li { padding: .625rem .8rem; }
+    .group li + li { border-top: 1px solid #e8eff4; }
+    .group small { color: var(--muted); font-size: .8125rem; }
+    .group small { display: block; margin-top: .2rem; }
+    .slot { display: flex; flex-wrap: wrap; gap: .45rem .75rem; align-items: center; justify-content: space-between; }
+    .enquire {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: .35rem .75rem;
+      border-radius: .55rem;
+      background: var(--pale-blue);
+      color: #204f71;
+      font-size: .875rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .enquire:hover { background: #d8eaf6; text-decoration: underline; }
+    .slot-note { margin: 0; padding: 0 .8rem .65rem; color: var(--muted); font-size: .8125rem; }
+    .schedule-note { margin: .875rem 0; color: var(--muted); font-size: .875rem; }
+    .live-link { font-weight: 700; color: var(--blue); }
+    @media (min-width: 46rem) {
+      .hero .wrap { padding-block: 1.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://www.ikoma.com.sg/">
+        <strong>IKOMA</strong><span>Language School</span>
+      </a>
+      <details class="site-menu">
+        <summary aria-label="Site navigation">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </summary>
+        <nav class="menu-links" aria-label="Site">
+          <a href="https://www.ikoma.com.sg/">Home</a>
+          <a href="https://www.ikoma.com.sg/en/jp/i-n.html">Japanese courses</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <a class="back" href="index.html">‹ Japanese Class Schedules</a>
+        <p class="intake">January–August 2027 intakes</p>
+        <h1>New Intensive Classes</h1>
+        <p>Beginner Japanese · Basic 1-A</p>
+        <p>Monday to Friday · 3 hours a day · 15 sessions</p>
+        <div class="fees">
+          <strong>S$635 upfront for new students</strong>
+          <small>S$555 term fee + S$50 textbook + S$30 one-time registration</small>
+          <small>All fees include GST. The textbook covers four terms.</small>
+        </div>
+      </div>
+    </div>
+
+    <section class="wrap schedule" aria-labelledby="upcoming">
+      <h2 id="upcoming">Upcoming start dates</h2>
+      <p class="schedule-note">The 11:30 am and 2:30 pm classes are seasonal. Enquire to confirm which times are available for your start date.</p>
+      <div class="group">
+        <h3><time class="start-date" datetime="2027-01-05">Starts Tue, 5 Jan</time></h3>
+        <ul role="list">
+          <li class="slot">
+            <div><strong>10:00 am–1:00 pm</strong></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Tue%2C%205%20Jan%202027%0D%0APreferred%20time%3A%2010%3A00%20am%E2%80%931%3A00%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Tue, 5 Jan, 10:00 am–1:00 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>11:30 am–2:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Tue%2C%205%20Jan%202027%0D%0APreferred%20time%3A%2011%3A30%20am%E2%80%932%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Tue, 5 Jan, 11:30 am–2:30 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>2:30–5:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Tue%2C%205%20Jan%202027%0D%0APreferred%20time%3A%202%3A30%E2%80%935%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Tue, 5 Jan, 2:30–5:30 pm">Enquire</a>
+          </li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3><time class="start-date" datetime="2027-02-15">Starts Mon, 15 Feb</time></h3>
+        <ul role="list">
+          <li class="slot">
+            <div><strong>10:00 am–1:00 pm</strong></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2015%20Feb%202027%0D%0APreferred%20time%3A%2010%3A00%20am%E2%80%931%3A00%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 15 Feb, 10:00 am–1:00 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>11:30 am–2:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2015%20Feb%202027%0D%0APreferred%20time%3A%2011%3A30%20am%E2%80%932%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 15 Feb, 11:30 am–2:30 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>2:30–5:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2015%20Feb%202027%0D%0APreferred%20time%3A%202%3A30%E2%80%935%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 15 Feb, 2:30–5:30 pm">Enquire</a>
+          </li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3><time class="start-date" datetime="2027-03-15">Starts Mon, 15 Mar</time></h3>
+        <ul role="list">
+          <li class="slot">
+            <div><strong>10:00 am–1:00 pm</strong></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2015%20Mar%202027%0D%0APreferred%20time%3A%2010%3A00%20am%E2%80%931%3A00%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 15 Mar, 10:00 am–1:00 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>11:30 am–2:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2015%20Mar%202027%0D%0APreferred%20time%3A%2011%3A30%20am%E2%80%932%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 15 Mar, 11:30 am–2:30 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>2:30–5:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2015%20Mar%202027%0D%0APreferred%20time%3A%202%3A30%E2%80%935%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 15 Mar, 2:30–5:30 pm">Enquire</a>
+          </li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3><time class="start-date" datetime="2027-04-05">Starts Mon, 5 Apr</time></h3>
+        <ul role="list">
+          <li class="slot">
+            <div><strong>10:00 am–1:00 pm</strong></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%205%20Apr%202027%0D%0APreferred%20time%3A%2010%3A00%20am%E2%80%931%3A00%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 5 Apr, 10:00 am–1:00 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>11:30 am–2:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%205%20Apr%202027%0D%0APreferred%20time%3A%2011%3A30%20am%E2%80%932%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 5 Apr, 11:30 am–2:30 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>2:30–5:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%205%20Apr%202027%0D%0APreferred%20time%3A%202%3A30%E2%80%935%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 5 Apr, 2:30–5:30 pm">Enquire</a>
+          </li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3><time class="start-date" datetime="2027-05-05">Starts Wed, 5 May</time></h3>
+        <ul role="list">
+          <li class="slot">
+            <div><strong>10:00 am–1:00 pm</strong></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Wed%2C%205%20May%202027%0D%0APreferred%20time%3A%2010%3A00%20am%E2%80%931%3A00%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Wed, 5 May, 10:00 am–1:00 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>11:30 am–2:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Wed%2C%205%20May%202027%0D%0APreferred%20time%3A%2011%3A30%20am%E2%80%932%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Wed, 5 May, 11:30 am–2:30 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>2:30–5:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Wed%2C%205%20May%202027%0D%0APreferred%20time%3A%202%3A30%E2%80%935%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Wed, 5 May, 2:30–5:30 pm">Enquire</a>
+          </li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3><time class="start-date" datetime="2027-05-31">Starts Mon, 31 May</time></h3>
+        <ul role="list">
+          <li class="slot">
+            <div><strong>10:00 am–1:00 pm</strong></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2031%20May%202027%0D%0APreferred%20time%3A%2010%3A00%20am%E2%80%931%3A00%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 31 May, 10:00 am–1:00 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>11:30 am–2:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2031%20May%202027%0D%0APreferred%20time%3A%2011%3A30%20am%E2%80%932%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 31 May, 11:30 am–2:30 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>2:30–5:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2031%20May%202027%0D%0APreferred%20time%3A%202%3A30%E2%80%935%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 31 May, 2:30–5:30 pm">Enquire</a>
+          </li>
+        </ul>
+        <p class="slot-note">School-holiday intake. Students are welcome.</p>
+      </div>
+      <div class="group">
+        <h3><time class="start-date" datetime="2027-06-07">Starts Mon, 7 Jun</time></h3>
+        <ul role="list">
+          <li class="slot">
+            <div><strong>10:00 am–1:00 pm</strong></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%207%20Jun%202027%0D%0APreferred%20time%3A%2010%3A00%20am%E2%80%931%3A00%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 7 Jun, 10:00 am–1:00 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>11:30 am–2:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%207%20Jun%202027%0D%0APreferred%20time%3A%2011%3A30%20am%E2%80%932%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 7 Jun, 11:30 am–2:30 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>2:30–5:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%207%20Jun%202027%0D%0APreferred%20time%3A%202%3A30%E2%80%935%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 7 Jun, 2:30–5:30 pm">Enquire</a>
+          </li>
+        </ul>
+        <p class="slot-note">School-holiday intake. Students are welcome.</p>
+      </div>
+      <div class="group">
+        <h3><time class="start-date" datetime="2027-06-28">Starts Mon, 28 Jun</time></h3>
+        <ul role="list">
+          <li class="slot">
+            <div><strong>10:00 am–1:00 pm</strong></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2028%20Jun%202027%0D%0APreferred%20time%3A%2010%3A00%20am%E2%80%931%3A00%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 28 Jun, 10:00 am–1:00 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>11:30 am–2:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2028%20Jun%202027%0D%0APreferred%20time%3A%2011%3A30%20am%E2%80%932%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 28 Jun, 11:30 am–2:30 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>2:30–5:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2028%20Jun%202027%0D%0APreferred%20time%3A%202%3A30%E2%80%935%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 28 Jun, 2:30–5:30 pm">Enquire</a>
+          </li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3><time class="start-date" datetime="2027-07-19">Starts Mon, 19 Jul</time></h3>
+        <ul role="list">
+          <li class="slot">
+            <div><strong>10:00 am–1:00 pm</strong></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2019%20Jul%202027%0D%0APreferred%20time%3A%2010%3A00%20am%E2%80%931%3A00%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 19 Jul, 10:00 am–1:00 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>11:30 am–2:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2019%20Jul%202027%0D%0APreferred%20time%3A%2011%3A30%20am%E2%80%932%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 19 Jul, 11:30 am–2:30 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>2:30–5:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2019%20Jul%202027%0D%0APreferred%20time%3A%202%3A30%E2%80%935%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 19 Jul, 2:30–5:30 pm">Enquire</a>
+          </li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3><time class="start-date" datetime="2027-08-16">Starts Mon, 16 Aug</time></h3>
+        <ul role="list">
+          <li class="slot">
+            <div><strong>10:00 am–1:00 pm</strong></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2016%20Aug%202027%0D%0APreferred%20time%3A%2010%3A00%20am%E2%80%931%3A00%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 16 Aug, 10:00 am–1:00 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>11:30 am–2:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2016%20Aug%202027%0D%0APreferred%20time%3A%2011%3A30%20am%E2%80%932%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 16 Aug, 11:30 am–2:30 pm">Enquire</a>
+          </li>
+          <li class="slot">
+            <div><strong>2:30–5:30 pm</strong><small>Seasonal time slot</small></div>
+            <a class="enquire" href="mailto:jp@ikoma.com.sg?subject=BASIC%20INTENSIVE%20REGISTRATION&amp;body=Hello%20Ikoma%2C%0D%0A%0D%0AI%20would%20like%20to%20enquire%20about%20the%20Basic%201-A%20intensive%20Japanese%20course.%0D%0A%0D%0APreferred%20start%20date%3A%20Mon%2C%2016%20Aug%202027%0D%0APreferred%20time%3A%202%3A30%E2%80%935%3A30%20pm%0D%0A%0D%0AName%3A%20%0D%0AContact%20number%3A%20%0D%0ASecond%20%2F%20third%20choice%20of%20time%20%28optional%29%3A%20" aria-label="Enquire about Mon, 16 Aug, 2:30–5:30 pm">Enquire</a>
+          </li>
+        </ul>
+      </div>
+      <p class="schedule-note">Classes run when enough students enrol. You can also call <a href="tel:+6562380288">6238 0288</a>.</p>
+      <a class="live-link" href="https://ikoma.com.sg/renew/japanese/jp-nc-full-basic.html">View Ikoma’s published intensive timetable</a>
+    </section>
+  </main>
+</body>
+</html>
